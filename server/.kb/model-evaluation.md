@@ -668,3 +668,53 @@ What a Hindi user gets today is the Whisper rows: IndicConformer on a CPU
 has under half large-v3-turbo-on-a-GPU's error and a fraction of its
 latency, and streaming costs it 0.4 WER points.
 
+
+## GigaAM-v4 ru-en on RTen (2026-12-05)
+
+`myna.testbed.gigaam` (`--adapter gigaam`) runs Sber's `ai-sage/GigaAM-v4`
+(revision `rnnt`; MIT) dual-head streaming RNN-T — Russian and English with
+code-switching, the `e2e` head writing punctuated text, `raw` the plain one —
+on RTen, the pure-Rust ONNX runtime. It is the one adapter with no
+onnxruntime and no torch at runtime: numpy for the mel, `rten.Model` for every
+graph. Built for the crocogene fork's ru-en dictation backend.
+
+- Export: `dev/gigaam/export_gigaam_onnx.py` pins the checkpoint by upstream
+  MD5 (`v4_rnnt.ckpt`, the Sber CDN URL), runs GigaAM's own streaming exporter
+  (`GigaAMStreaming.to_onnx`, dynamic context), and stamps the model directory
+  with `myna.json` (mel parameters, heads, piece lists) and `pieces_*.json`
+  (SentencePiece pieces by id; the blank is the id one past the last piece).
+  The default context is 320 ms chunks (32 mel rows at 10 ms hop, 8 encoder
+  frames at 4x subsampling); 160/640 ms run on the same dynamic graph via
+  `--gigaam-context-ms`.
+- Graphs: `<prefix>_stream_frontend.onnx` (mel in, encoder features and the
+  normalisation state out), `<prefix>_stream_step.onnx` (the cache-aware
+  encoder: 54 cache tensors for the Zapformer layers, plus `position`,
+  `cache_valid` and the dynamic `context_frames`), and per head
+  `<prefix>_<head>_decoder.onnx` (the LSTM prediction net, `x`/`hi`/`ci`) and
+  `_joint.onnx` (`enc` [1,768,T], `dec` [1,320,1]).
+- RTen notes: the PyPI wheel (`rten`, 0.29.0a1) is the Python binding, ABI3
+  for 3.12+. It hands `int64` outputs back as `int32`, so the encoder's
+  `next_position`/`next_cache_valid` scalars are read through `int()`, and
+  inputs are fed by name so graph-side name order never matters. The export
+  script's `--check-rten` (default on) steps every served graph with zero
+  inputs before the model directory is stamped, so an operator RTen lacks
+  fails the export, not a session.
+- Mel: `LogMel` mirrors torchaudio's `MelSpectrogram` with `center=False` —
+  periodic Hann 320, hop 160, 64 HTK triangles over 0..8 kHz, no norm,
+  `log(clamp(x, 1e-9, 1e9))` — in numpy. The export reads the real values out
+  of the model's preprocessor and refuses a centred or normalised config
+  rather than ship a mel the adapter cannot reproduce frame for frame.
+- Streaming: the upstream decoder's greedy semantics with the projection
+  cached between emissions (recomputed once per emission, not per attempt),
+  `MAX_SYMBOLS` 10 per frame. Both heads decode every step; the adapter
+  publishes the selected head's delta, holding a trailing replacement
+  character back until the next token completes it. The flush zero-pads the
+  remainder to a whole chunk and steps it once with the real frame count.
+- Parity: `dev/gigaam/parity.py` drives the same packets through the upstream
+  torch stream and the adapter (rten) and requires fp32 token identity on
+  both heads, Nemotron-parity style. Not yet run against the real graphs —
+  the export needs the 486 MB checkpoint and the parity clip; run it before
+  shipping a model directory anywhere.
+- Not yet: no `gigaam-snap/` packaging, no benchmarker rows, no WER numbers.
+  The engine string in candidates is `rten-cpu`; capabilities advertise
+  `("ru", "en")` and punctuation per head.

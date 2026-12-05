@@ -38,6 +38,12 @@ parakeet = [
 nemotron = [
     "onnxruntime>=1.27,<1.28",
 ]
+# GigaAM-v4 (Sber ai-sage) dual-head streaming RNNT on RTen, the pure-Rust
+# ONNX runtime — deliberately no onnxruntime and no torch. rten's PyPI wheel
+# is an alpha; pinned to the 0.29 line the adapter was checked against.
+gigaam = [
+    "rten>=0.29.0a1,<0.30",
+]
 # IndicConformer (AI4Bharat) via ONNX Runtime (no torch): the same runtime pin
 # as parakeet.
 indicconformer = [
@@ -187,6 +193,7 @@ module = [
     "huggingface_hub.*",
     "onnxruntime.*",
     "pyarrow.*",
+    "rten.*",
     "soundfile.*",
     "tqdm.*",
     "tracy_client.*",

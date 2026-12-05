@@ -37,7 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--adapter",
         default="whisper",
-        choices=("whisper", "parakeet", "nemotron", "indicconformer", "funasr", "fake"),
+        choices=("whisper", "parakeet", "nemotron", "indicconformer", "funasr", "gigaam", "fake"),
         help="ASR backend ('fake' = scripted, no model — for wire/contract testing)",
     )
     parser.add_argument(
@@ -45,7 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="model id/path; default per adapter (whisper: tiny; "
         "funasr: ONNX model dir — default: staged cache snapshot; "
-        "nemotron, indicconformer: exported model dir — default: $MODEL_DIR)",
+        "nemotron, indicconformer, gigaam: exported model dir — default: $MODEL_DIR)",
     )
     parser.add_argument(
         "--device",
@@ -188,6 +188,20 @@ def build_parser() -> argparse.ArgumentParser:
         help="SenseVoice decoder prompt: withitn (punctuation, casing and "
         "digits/dates, default), woitn (spoken form, unpunctuated)",
     )
+    parser.add_argument(
+        "--gigaam-head",
+        default="e2e",
+        choices=("e2e", "raw"),
+        help="GigaAM output head: e2e (punctuated, default) or raw (plain)",
+    )
+    parser.add_argument(
+        "--gigaam-context-ms",
+        type=int,
+        default=None,
+        metavar="MS",
+        help="GigaAM streaming future context: 160, 320 or 640 (default: the "
+        "exported one); dynamic-context exports accept any of them",
+    )
     return parser
 
 
@@ -257,6 +271,16 @@ def build_adapter(args: argparse.Namespace) -> Adapter:
         from myna.testbed.nemotron import NemotronAdapter
 
         return NemotronAdapter(args.model, streaming=args.streaming)
+
+    if args.adapter == "gigaam":
+        from myna.testbed.gigaam import GigaAMAdapter
+
+        return GigaAMAdapter(
+            args.model,
+            streaming=args.streaming,
+            head=args.gigaam_head,
+            context_ms=args.gigaam_context_ms,
+        )
 
     if args.adapter == "indicconformer":
         from myna.testbed.indicconformer import PARTIAL_CADENCE_S, IndicConformerAdapter

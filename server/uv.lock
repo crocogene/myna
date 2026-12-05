@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -39,7 +39,7 @@ version = "4.14.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "idna" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/61/cc/a381afa6efea9f496eff839d4a6a1aed3bfafc7b3ab4b0d1b243a12573dd/anyio-4.14.2.tar.gz", hash = "sha256:cfa139f3ed1a23ee8f88a145ddb5ac7605b8bbfd8592baacd7ce3d8bb4313c7f", size = 260176, upload-time = "2026-07-12T20:29:07.082Z" }
 wheels = [
@@ -496,7 +496,7 @@ dependencies = [
     { name = "packageurl-python" },
     { name = "py-serializable" },
     { name = "sortedcontainers" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/75/c9/5d0ccdd19bc7d8ab803b90695c1706aa2ea8529685d18e682dc2524d2630/cyclonedx_python_lib-11.11.0.tar.gz", hash = "sha256:4b3194db72b613717f2912447e67ab618c75ff7dcac6c4af3c0e9e1ac617c102", size = 1442983, upload-time = "2026-06-17T11:57:49.055Z" }
 wheels = [
@@ -656,12 +656,12 @@ name = "httpx2"
 version = "2.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio", marker = "sys_platform != 'emscripten' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "httpcore2", marker = "sys_platform != 'emscripten' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "httpx2-jsfetch", marker = "sys_platform == 'emscripten' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "anyio", marker = "sys_platform != 'emscripten'" },
+    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
+    { name = "httpx2-jsfetch", marker = "sys_platform == 'emscripten'" },
     { name = "idna" },
-    { name = "truststore", marker = "sys_platform != 'emscripten' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7f/f8/579a8b51e42e38ee32647df9f08aa25643ae788e275cc625b199829c4671/httpx2-2.12.0.tar.gz", hash = "sha256:7631fe9887a8a2275f4a2540e053aa670fcc50742864a9ae7c66e609fdcf12cf", size = 100040, upload-time = "2026-08-18T13:22:09.086Z" }
 wheels = [
@@ -890,8 +890,8 @@ name = "libcst"
 version = "1.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pyyaml", marker = "python_full_version != '3.13.*' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "pyyaml-ft", marker = "python_full_version == '3.13.*' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "pyyaml", marker = "python_full_version != '3.13.*'" },
+    { name = "pyyaml-ft", marker = "python_full_version == '3.13.*'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/02/c0/098e5c91ff1537f00c85a6438b6cb1863d17144680cc91f47c87f104a200/libcst-1.9.0.tar.gz", hash = "sha256:087b58a9afe076bb08e2d726478e1f16cb928d67ffa9092817e033c335de522a", size = 914739, upload-time = "2026-07-29T21:28:43.153Z" }
 wheels = [
@@ -1309,8 +1309,8 @@ name = "myna"
 version = "0.0.0"
 source = { editable = "." }
 dependencies = [
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.13' and extra == 'extra-4-myna-funasr') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or extra != 'extra-4-myna-funasr' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' and extra == 'extra-4-myna-funasr' or extra == 'extra-4-myna-funasr' and (extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper')" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or extra != 'extra-4-myna-funasr' or extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper'" },
     { name = "websockets" },
 ]
 
@@ -1321,6 +1321,9 @@ benchmarker = [
 ]
 funasr = [
     { name = "funasr-onnx", marker = "python_full_version < '3.13'" },
+]
+gigaam = [
+    { name = "rten" },
 ]
 indicconformer = [
     { name = "onnxruntime" },
@@ -1370,9 +1373,10 @@ requires-dist = [
     { name = "psutil", marker = "extra == 'benchmarker'", specifier = ">=5" },
     { name = "pyarrow", marker = "extra == 'parquet'", specifier = ">=22" },
     { name = "pyyaml", marker = "extra == 'benchmarker'", specifier = ">=6" },
+    { name = "rten", marker = "extra == 'gigaam'", specifier = ">=0.29.0a1,<0.30" },
     { name = "websockets", specifier = ">=16.0" },
 ]
-provides-extras = ["whisper", "parakeet", "nemotron", "indicconformer", "funasr", "benchmarker", "parquet"]
+provides-extras = ["whisper", "parakeet", "nemotron", "gigaam", "indicconformer", "funasr", "benchmarker", "parquet"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1400,7 +1404,7 @@ version = "2.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ast-serialize" },
-    { name = "librt", marker = "platform_python_implementation != 'PyPy' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "librt", marker = "platform_python_implementation != 'PyPy'" },
     { name = "mypy-extensions" },
     { name = "pathspec" },
     { name = "typing-extensions" },
@@ -1588,11 +1592,11 @@ name = "onnxruntime"
 version = "1.27.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "flatbuffers", marker = "python_full_version < '3.13' or extra != 'extra-4-myna-funasr' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.13' and extra == 'extra-4-myna-funasr') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper' or extra != 'extra-4-myna-funasr'" },
-    { name = "packaging", marker = "python_full_version < '3.13' or extra != 'extra-4-myna-funasr' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
-    { name = "protobuf", marker = "python_full_version < '3.13' or extra != 'extra-4-myna-funasr' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "flatbuffers", marker = "python_full_version < '3.13' or extra != 'extra-4-myna-funasr' or extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper'" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' and extra == 'extra-4-myna-funasr' or extra == 'extra-4-myna-funasr' and (extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper')" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra != 'extra-4-myna-funasr' or extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper'" },
+    { name = "packaging", marker = "python_full_version < '3.13' or extra != 'extra-4-myna-funasr' or extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper'" },
+    { name = "protobuf", marker = "python_full_version < '3.13' or extra != 'extra-4-myna-funasr' or extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c3/b7/dd3a524ed93a820dff1af902d0412957ab12499953333e9daa01af5bc480/onnxruntime-1.27.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:a14c2ce45312def86b77aea651f46565e45960cf5f0721bfdff449165086ab76", size = 18433506, upload-time = "2026-06-15T22:43:47.026Z" },
@@ -1959,7 +1963,7 @@ name = "pytest"
 version = "9.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -1976,7 +1980,7 @@ version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-indicconformer') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-nemotron') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-parakeet') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-text') or (extra == 'extra-4-myna-funasr' and extra == 'extra-4-myna-whisper')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/43/7c/d36d04db312ecf4298932ef77e6e4a9e8ad017906e24e34f0b0c361a2473/pytest_asyncio-1.4.0.tar.gz", hash = "sha256:c6c0d2259945122819f171a32ecea2c349ead889ee28176caaf492143424be42", size = 58514, upload-time = "2026-05-26T09:56:04.083Z" }
 wheels = [
@@ -2093,6 +2097,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz", hash = "sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36", size = 230680, upload-time = "2026-04-12T08:24:00.75Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl", hash = "sha256:33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb", size = 310654, upload-time = "2026-04-12T08:24:02.83Z" },
+]
+
+[[package]]
+name = "rten"
+version = "0.29.0a1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' and extra == 'extra-4-myna-funasr' or extra == 'extra-4-myna-funasr' and (extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper')" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or extra != 'extra-4-myna-funasr' or extra == 'extra-4-myna-indicconformer' or extra == 'extra-4-myna-nemotron' or extra == 'extra-4-myna-parakeet' or extra == 'extra-4-myna-text' or extra == 'extra-4-myna-whisper'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9c/14/cbd72ea036da5ad645071d913a9b02b41eab721696bd5993f9ec5df5a09b/rten-0.29.0a1.tar.gz", hash = "sha256:cfa40601dabc95e4bd56cef5f2290b8acd2d86075c56454957d50adfc9649544", size = 938672, upload-time = "2026-11-28T11:10:27.353Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/09/f1/57e8cbc48bb091b828ec699683da938c378f217a0e4292c6486d2cd77128/rten-0.29.0a1-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:a2e9240686869a7e7a5715cfcf3f675548b91f8ccb3b6b141312faa1490b5f13", size = 2005654, upload-time = "2026-11-28T11:10:19.766Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/1f/d6f56069a21a50af241c8e232e16c52f313906527b4924bbb8d533f53936/rten-0.29.0a1-cp312-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b463765227e8bd81c5b8e9794fa35be136d458b3c98174fb8718701c8b94dd75", size = 2241524, upload-time = "2026-11-28T11:10:22.878Z" },
+    { url = "https://files.pythonhosted.org/packages/da/fc/3b55ce60f49e50e3a77caa7a424c6a7934fc79d18830dfe80110c34cc63d/rten-0.29.0a1-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:309c0d02b39c1be0804a65bec7001be4919fbf91790d0c5884656029fe595c9c", size = 2446538, upload-time = "2026-11-28T11:10:25.489Z" },
 ]
 
 [[package]]

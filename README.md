@@ -69,6 +69,17 @@ cd client && cargo run --bin myna-testbed -- --socket /tmp/myna.sock --mic
 # repeat ...
 ```
 
+This fork adds a GigaAM-v4 backend (`--adapter gigaam`): Russian and English
+dictation with code-switching on Sber's GigaAM-v4, running on RTen — the
+pure-Rust ONNX runtime — instead of onnxruntime, no torch at runtime. Export
+the model with `dev/gigaam/export_gigaam_onnx.py` (downloads the pinned
+checkpoint, verifies it, and checks RTen runs every graph), then:
+
+```
+(cd server && uv run --extra gigaam myna-server --adapter gigaam \
+    --model ~/.cache/myna/models/gigaam-v4-rnnt --socket /tmp/myna.sock) &
+```
+
 For text injected into the focused app, run the `myna-desktop` daemon instead; see [`client/README.md`](client/README.md).
 
 
